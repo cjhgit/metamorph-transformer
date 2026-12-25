@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>AX-09 · 变形金刚</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" aria-label="可旋转和缩放的 AX-09 变形机甲"></canvas>
+    <div id="error" hidden>无法启动 3D 显示，请在支持 WebGL 的浏览器中打开。</div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 54 32" fill="currentColor"><path d="M0 31 15 1h10L10 31zm15 0L30 1h10L25 31z"/><path fill="var(--hot)" d="M30 31 45 1h9L39 31z"/></svg>
+        <b>变形金刚</b>
+      </div>
+      <div class="tools">
+        <button class="round" id="reset" title="重置视角 (R)" aria-label="重置视角">
+          <svg viewBox="0 0 24 24"><path d="M3.5 10a8.4 8.4 0 1 1 .6 6M3.5 4.5V10H9"/><circle cx="12" cy="12" r="2"/></svg>
+        </button>
+      </div>
+    </header>
+    <section id="identity">
+      <div class="eyebrow"><i></i>TRANSFORMER</div>
+      <h1>AX-09</h1>
+    </section>
+    <aside aria-label="变形进度">
+      <button class="mode" id="robot" title="变为机甲" aria-label="变为机甲" aria-pressed="false">
+        <svg viewBox="0 0 32 32"><path d="m5 9 5-5h12l5 5v12l-7 7h-8l-7-7zM5 11l11 4 11-4M5 17l7 3 1 8m14-11-7 3-1 8M13 23h6M12 4l1.5 5h5L20 4"/></svg>
+      </button>
+      <div id="rail" role="slider" aria-label="变形进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-orientation="vertical" tabindex="0"><div class="line"></div><div class="ticks"></div><div class="cursor"></div></div>
+      <button class="mode active" id="vehicle" title="变为跑车" aria-label="变为跑车" aria-pressed="true">
+        <svg viewBox="0 0 32 32"><path d="m5 14 4-8h14l4 8 2 3v7H3v-7zM5 14h22M4 24v3h4v-3m16 0v3h4v-3M7 18l4 1m10 0 4-1M3 12h3m20 0h3"/></svg>
+      </button>
+    </aside>
+    <footer>
+      <div class="hints"><span><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 2v7H6"/></svg>拖动旋转</span><span><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path stroke-width="2.6" d="M12 7v3"/></svg>滚轮缩放</span></div>
+      <button id="play">
+        <svg viewBox="0 0 24 24"><path class="off" d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5"/><path class="on" stroke-width="4" d="M8 5v14m8-14v14"/></svg>
+        <span>变为机甲</span><kbd>Space</kbd>
+      </button>
+      <button id="speed" aria-label="切换变形速度" title="切换变形速度">1.0×</button>
+    </footer>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
